@@ -12,7 +12,7 @@ import { JDM_DATABASE as DB, MODEL_DECODER as MD, RARITY_CALCULATOR as RC, bindA
 
 const MAX_PAGE_SIZE = 25;
 const MAX_HITS = 25;
-const DAILY_ROWS = 5000;          // records one address may receive in a day (lookups count 1 each, a list page counts its rows)
+const DAILY_ROWS = 1000;          // records one address may receive in a day (lookups count 1 each, a list page counts its rows)
 const JSON_HEADERS = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' };
 
 const json = (v, status = 200, extra = {}) => new Response(JSON.stringify(v), { status, headers: { ...JSON_HEADERS, ...extra } });
