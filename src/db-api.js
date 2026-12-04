@@ -166,6 +166,6 @@ export async function handleDb(request, env, url) {
 
   if (!(await minuteOk(env, request))) return json({ error: 'Too many requests. Slow down and try again in a minute.' }, 429, { 'Retry-After': '60' });
   let out; try { out = spec.run(...args); } catch (e) { return json({ error: 'lookup failed' }, 500); }
-  if (!(await spend(env, request, rowsIn(body.fn, out)))) return json({ error: 'Daily lookup limit reached for this address. Come back tomorrow, or ask for the data: contact@bpzilla.com.' }, 429, { 'Retry-After': '3600' });
+  if (!(await spend(env, request, rowsIn(body.fn, out)))) return json({ error: 'Daily lookup limit reached for this address. Come back tomorrow, or ask for the data: contact@gtr-registry.org.' }, 429, { 'Retry-After': '3600' });
   return json({ result: out === undefined ? null : out });
 }

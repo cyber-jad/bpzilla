@@ -73,6 +73,9 @@ const SITE = 'https://gtr-registry.org';
 // worker, same assets, same records — one deployment answering to both names,
 // because maintaining a second copy of a 1.36M-record archive to change a logo
 // would be absurd. Everything else about the page is identical by design.
+// Names that now just forward to SITE.
+const OLD_HOSTS = new Set(['bpzilla.com', 'www.bpzilla.com', 'www.gtr-registry.org']);
+
 const GTR_HOSTS = new Set(['gtr-registry.org', 'www.gtr-registry.org']);
 
 // ---------------------------------------------------------------------------
@@ -105,8 +108,8 @@ function refused() {
     'The BPZILLA factory records are served to the archive itself, not as a ' +
     'bulk download.\n\n' +
     'If you are looking at this because something you wrote stopped working: ' +
-    'requests for /data/ now have to come from a page on bpzilla.com. If you ' +
-    'want this data for a project, ask — contact@bpzilla.com — rather than ' +
+    'requests for /data/ now have to come from a page on gtr-registry.org. If you ' +
+    'want this data for a project, ask — contact@gtr-registry.org — rather than ' +
     'scraping it. It took a long time to decode and it is given freely to ' +
     'anyone who asks.\n';
 
@@ -127,7 +130,7 @@ function tooMany() {
   return new Response(
     'Too many requests for the factory records from this address.\n\n' +
     'The archive is 38 files fetched once per page load; this limit sits well ' +
-    'above that. If you need the data in bulk, ask — contact@bpzilla.com.\n',
+    'above that. If you need the data in bulk, ask — contact@gtr-registry.org.\n',
     {
       status: 429,
       headers: {
@@ -469,6 +472,11 @@ function withGtrBrand(response) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    // gtr-registry.org is the one address. The old bpzilla.com name (and any www form) forwards there, path and query kept.
+    if (OLD_HOSTS.has(url.hostname)) {
+      return Response.redirect(SITE + url.pathname + url.search, 301);
+    }
 
     // The record files are not served at all any more. The archive answers questions through /api/db (src/db-api.js)
     // and the browser never receives the table. (The Worker itself still reads these files through the ASSETS binding.)
