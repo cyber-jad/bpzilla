@@ -145,13 +145,13 @@ document.addEventListener('DOMContentLoaded', () => {
         history.replaceState({}, '', this.current());
       },
 
-      apply: function(route) {
+      apply: async function(route) {
         const app = window.App;
         if (!route) return;
         this.applying = true;
         try {
           if (route.chassis) {
-            const hits = JDM_DATABASE.findChassis(route.chassis) || [];
+            const hits = (await app._lookup(() => JDM_DATABASE.findChassis(route.chassis))) || [];
             const record = hits[0];
             if (record) {
               app.switchCurrentModel(record.modelId);
@@ -184,10 +184,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const out = document.getElementById('stats-vin-lookup-result');
       if (!input || !btn || !out) return;
 
-      const run = () => {
+      const run = async () => {
         const q = input.value.trim();
         if (!q) { out.innerHTML = ''; return; }
-        const hits = JDM_DATABASE.findChassis(q) || [];
+        const hits = (await this._lookup(() => JDM_DATABASE.findChassis(q))) || [];
         if (!hits.length) {
           out.innerHTML = `<p class="stats-lookup-miss">No record for
             <strong>${this._escapeHtml(q)}</strong>. Chassis numbers look like
@@ -238,6 +238,25 @@ document.addEventListener('DOMContentLoaded', () => {
     // chassis this archive doesn't carry. Put the number into the table's own
     // search so the visitor lands on "no matches" for what they asked for,
     // rather than on the homepage wondering whether the link worked.
+    // A lookup that never throws: a refused or failed request shows a notice and counts as "nothing found".
+    _lookup: async function(call) {
+      try { return await call(); }
+      catch (e) { this._dbNotice(e && e.message ? e.message : 'The lookup failed. Try again.'); return null; }
+    },
+    _dbNotice: function(text) {
+      let bar = document.getElementById('db-notice');
+      if (!bar) {
+        bar = document.createElement('div');
+        bar.id = 'db-notice';
+        bar.setAttribute('role', 'alert');
+        bar.style.cssText = 'position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:min(92vw,520px);padding:12px 18px;border-radius:8px;background:#1b1b1f;color:#fff;border:1px solid var(--gtr-red,#c8102e);z-index:9999;font-size:.85rem';
+        document.body.appendChild(bar);
+      }
+      bar.textContent = text; bar.hidden = false;
+      clearTimeout(this._dbNoticeTimer);
+      this._dbNoticeTimer = setTimeout(() => { bar.hidden = true; }, 6000);
+    },
+
     showMissingChassis: function(chassisNumber) {
       const search = document.getElementById('filter-chassis-search');
       if (!search) return;
@@ -668,7 +687,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
 
-      searchInput.addEventListener('keydown', (e) => {
+      searchInput.addEventListener('keydown', async (e) => {
         if (e.key !== 'Enter') return;
         const query = e.target.value.trim().toUpperCase();
         // Just a minimum-length guard against firing on a query the user
@@ -680,7 +699,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // lookups shorter than 11 characters (e.g. "ER34013961", 10 chars)
         // on the floor before resolveChassis ever ran.
         if (query.length < 6) return;
-        const rec = JDM_DATABASE.resolveChassis(query);
+        const rec = await this._lookup(() => JDM_DATABASE.resolveChassis(query));
         const which = rec ? (JDM_DATABASE.isLegend(rec.modelId) ? 'legends' : 'skyline') : this._whichForQuery(query);
         this.switchTab(which === 'legends' ? 'legends-view' : 'database-view');
         if (rec) {
@@ -870,7 +889,7 @@ document.addEventListener('DOMContentLoaded', () => {
       this.renderDbTable('skyline');
     },
 
-    renderDbTable: function(which) {
+    renderDbTable: async function(which) {
       const cfg = this._dbViewConfig[which];
       const p = cfg.prefix;
       const tbody = document.getElementById(p + 'chassis-table-body');
@@ -890,7 +909,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const marketVal = document.getElementById(p + 'filter-market')?.value || 'ALL';
       const searchVal = document.getElementById(p + 'filter-chassis-search')?.value.trim().toUpperCase() || '';
 
-      const virtualData = JDM_DATABASE.getVirtualPage({
+      this._dbSeq = this._dbSeq || {};
+      const seq = this._dbSeq[which] = (this._dbSeq[which] || 0) + 1;
+      const virtualData = await this._lookup(() => JDM_DATABASE.getVirtualPage({
         modelId: modelVal,
         page: this[cfg.pageProp],
         pageSize: this.dbPageSize,
@@ -902,7 +923,8 @@ document.addEventListener('DOMContentLoaded', () => {
         yearFilter: yearVal,
         sortField: this[cfg.sortFieldProp],
         sortAsc: this[cfg.sortAscProp]
-      });
+      }));
+      if (!virtualData || seq !== this._dbSeq[which]) return;     // failed, or a newer page request has taken over
 
       // Mark the sorted column for both sighted users (the ::after arrow in
       // components.css) and screen readers (aria-sort).
@@ -990,7 +1012,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // the record stays in the context of the list it was found in and several
     // rows can't fight over one modal. Only one is open at a time — the point
     // is to read one car, not to accordion the whole page open.
-    toggleInlineDetail: function(tr, rec) {
+    toggleInlineDetail: async function(tr, rec) {
       const isOpen = tr.nextElementSibling &&
                      tr.nextElementSibling.classList.contains('inline-detail-row');
 
@@ -1003,10 +1025,17 @@ document.addEventListener('DOMContentLoaded', () => {
       row.className = 'inline-detail-row';
       const cell = document.createElement('td');
       cell.colSpan = tr.children.length;
-      cell.innerHTML = this.renderPlateBreakdown(rec);
+      cell.textContent = 'Reading the plate…';
       row.appendChild(cell);
       tr.classList.add('is-expanded');
       tr.after(row);
+      // List rows come without their decoded build (it is worked out on the server, only for the row you open).
+      if (!rec.build) {
+        const build = await this._lookup(() => MODEL_DECODER.explainBuild(rec));
+        if (!row.isConnected) return;                 // closed or replaced while waiting
+        rec = Object.assign({}, rec, { build: build });
+      }
+      cell.innerHTML = this.renderPlateBreakdown(rec);
       if (typeof lucide !== 'undefined') lucide.createIcons();
     },
 
@@ -1015,7 +1044,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // reading here can be checked against the plate on the car.
     renderPlateBreakdown: function(rec) {
       const esc = (s) => this._escapeHtml(s == null ? '' : s);
-      const built = MODEL_DECODER.explainBuild(rec);
+      const built = rec.build || null;
       const spec = (built && built.spec ? built.spec : [])
         .map(([k, v]) => `
           <div class="plate-spec-item">
@@ -1477,7 +1506,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!host) return;
       if (!record) { host.innerHTML = ''; return; }
 
-      const b = MODEL_DECODER.explainBuild(record);
+      const b = record.build || null;
       if (!b) { host.innerHTML = ''; return; }
 
       const spec = b.spec.map(([k, v]) => `
@@ -1541,12 +1570,12 @@ document.addEventListener('DOMContentLoaded', () => {
     // is both busywork and a chance to enter the wrong car. This runs the same
     // RARITY_CALCULATOR the Stats tab runs, on values taken from the record.
     // -------------------------------------------------------------------------
-    renderDecoderRarity: function(record) {
+    renderDecoderRarity: async function(record) {
       const host = document.getElementById('decoder-rarity-area');
       if (!host) return;
       if (!record) { host.innerHTML = ''; return; }
 
-      const result = this._rarityForRecord(record);
+      const result = await this._lookup(() => this._rarityForRecord(record));
       if (!result) { host.innerHTML = ''; return; }
 
       const chassis = record.plateNumber || record.chassisNumber || 'NOT SUPPLIED';
@@ -1599,10 +1628,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Real codes for a chassis, replacing the invented preset list that used to
     // sit here — none of those codes existed in the data.
-    renderDecoderChips: function(modelId) {
+    renderDecoderChips: async function(modelId) {
       const wrap = document.getElementById('decoder-code-chips');
       if (!wrap) return;
-      const codes = MODEL_DECODER.topCodesFor(modelId, 8);
+      const codes = (await this._lookup(() => MODEL_DECODER.topCodesFor(modelId, 8))) || [];
       if (!codes.length) {
         wrap.innerHTML = '<span class="decoder-hint">No codes loaded for this chassis.</span>';
         return;
@@ -1625,10 +1654,10 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     },
 
-    decodeFromChassis: function(value) {
+    decodeFromChassis: async function(value) {
       const box = document.getElementById('decoder-chassis-result');
       if (!box) return;
-      const hits = JDM_DATABASE.findChassis(value);
+      const hits = (await this._lookup(() => JDM_DATABASE.findChassis(value))) || [];
 
       if (!hits.length) {
         // Escape: this is the raw text the visitor just typed, echoed straight
@@ -1678,7 +1707,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     },
 
-    runFastDecode: function(codeStr) {
+    runFastDecode: async function(codeStr) {
       const outArea = document.getElementById('fast-decoded-output-area');
       const noteEl = document.getElementById('decoder-layout-note');
       if (!outArea) return;
@@ -1686,7 +1715,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const code = (codeStr || '').toUpperCase().trim();
       if (!code) { outArea.innerHTML = ''; return; }
 
-      const decoded = MODEL_DECODER.decode(code);
+      const decoded = await this._lookup(() => MODEL_DECODER.decode(code));
       if (!decoded) { outArea.innerHTML = ''; return; }
 
       // Layout banner — states plainly that R32 and R33/34 differ
@@ -1700,7 +1729,7 @@ document.addEventListener('DOMContentLoaded', () => {
              evidence is available for it.</span>`;
       }
 
-      const profile = MODEL_DECODER.profile(code);
+      const profile = await this._lookup(() => MODEL_DECODER.profile(code));
 
       // ---- character strip ------------------------------------------------
       const chars = decoded.chars.map(c => {
@@ -1779,7 +1808,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       // ---- one character away ---------------------------------------------
-      const sibs = MODEL_DECODER.siblings(code, 10);
+      const sibs = (await this._lookup(() => MODEL_DECODER.siblings(code, 10))) || [];
       const sibHTML = sibs.length ? `
         <div class="guide-card">
           <h4 class="decoder-step">One character away</h4>
@@ -1962,7 +1991,8 @@ document.addEventListener('DOMContentLoaded', () => {
       this.runRarityCalculation();
     },
 
-    runRarityCalculation: function() {
+    runRarityCalculation: async function() {
+      const seq = this._rarSeq = (this._rarSeq || 0) + 1;
       const modelId = document.getElementById('calc-model-select')?.value || 'BNR34';
       const trim = document.getElementById('calc-trim-select')?.value || 'V-Spec II';
       const colorCode = document.getElementById('calc-color-select')?.value || 'TV2';
@@ -1975,12 +2005,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const options = [...document.querySelectorAll('.calc-option:checked')]
         .map(el => el.getAttribute('data-option-text'));
 
-      const result = RARITY_CALCULATOR.calculateRarity({
+      const result = await this._lookup(() => RARITY_CALCULATOR.calculateRarity({
         modelId,
         trim,
         colorCode,
         options
-      });
+      }));
 
       const resultArea = document.getElementById('calc-result-area');
       if (!resultArea || !result) return;
@@ -1992,8 +2022,9 @@ document.addEventListener('DOMContentLoaded', () => {
       // the two can't drift apart — a car reads the same wherever it's found.
       let plateHTML = '';
       const hits = vinInput && vinInput !== 'NOT SUPPLIED'
-        ? (JDM_DATABASE.findChassis(vinInput) || [])
+        ? ((await this._lookup(() => JDM_DATABASE.findChassis(vinInput))) || [])
         : [];
+      if (seq !== this._rarSeq) return;           // a newer calculation has started; drop this one
       if (hits.length) {
         plateHTML = `
           <div class="stats-plate-block">
@@ -2196,7 +2227,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!sel) return;
         sel.innerHTML = '';
         sampleVins.forEach((vin, idx) => {
-          const rec = JDM_DATABASE.resolveChassis(vin);
+          const rec = (JDM_DATABASE._meta && JDM_DATABASE._meta.compareSamples || {})[vin];
           if (rec) {
             sel.innerHTML += `<option value="${rec.chassisNumber}" ${idx === defaultIdx ? 'selected' : ''}>${rec.chassisNumber} - ${rec.modelName} (${rec.colorCode} ${rec.grade})</option>`;
           }
@@ -2231,15 +2262,14 @@ document.addEventListener('DOMContentLoaded', () => {
       return hit ? `${hit.percent}% of ${rec.modelId} built this colour` : '—';
     },
 
-    renderCompareResult: function() {
+    renderCompareResult: async function() {
       const outArea = document.getElementById('compare-result-area');
       const vinA = document.getElementById('compare-select-a')?.value || 'BNR34-000055';
       const vinB = document.getElementById('compare-select-b')?.value || 'ER34-001250';
 
       if (!outArea || !vinA || !vinB) return;
 
-      const recA = JDM_DATABASE.resolveChassis(vinA);
-      const recB = JDM_DATABASE.resolveChassis(vinB);
+      const [recA, recB] = await Promise.all([this._lookup(() => JDM_DATABASE.resolveChassis(vinA)), this._lookup(() => JDM_DATABASE.resolveChassis(vinB))]);
 
       if (!recA || !recB) return;
 
@@ -2379,7 +2409,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // just "this position varies." Shown first, since it's the answer most
       // people actually want; the full per-position table below is the
       // exhaustive, show-your-work version underneath it.
-      const built = MODEL_DECODER.explainBuild(record);
+      const built = record.build || null;
       let optionsHTML = '';
       if (built && (built.options.length || built.confirmModel)) {
         const confirmRow = built.confirmModel
@@ -2404,7 +2434,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // confident about — an "option field" or "no evidence" row is exactly
       // as useful to see here as a fully-derived one, since it says plainly
       // what is and isn't actually known about that character.
-      const decoded = record.modelCode ? MODEL_DECODER.decode(record.modelCode) : null;
+      const decoded = record.decoded || null;
       let charStripHTML = '';
       let fieldRowsHTML = '';
       if (decoded && decoded.chars) {

@@ -40,6 +40,9 @@
  * view — see App.Router in js/app.js.
  */
 
+import { handleDb } from './db-api.js';
+export { RowBudget } from './db-api.js';
+
 const DATA_PREFIX = '/data/';
 
 // Tab paths. Keys are what a visitor types; values are the view the client
@@ -467,20 +470,13 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    // The record files are not served at all any more. The archive answers questions through /api/db (src/db-api.js)
+    // and the browser never receives the table. (The Worker itself still reads these files through the ASSETS binding.)
     if (url.pathname.startsWith(DATA_PREFIX)) {
-      // Nothing here is writable, so anything that isn't a read is already wrong.
-      if (request.method !== 'GET' && request.method !== 'HEAD') {
-        return new Response('Method not allowed', {
-          status: 405,
-          headers: { Allow: 'GET, HEAD', 'Cache-Control': 'no-store' }
-        });
-      }
-      // Origin check first: it's local and free, so a request that was never
-      // going to be served doesn't spend a rate-limit call on the way out.
-      if (!sameOriginSignal(request, url.origin)) return refused();
-      if (!(await withinRateLimit(request, env))) return tooMany();
-      return env.ASSETS.fetch(request);
+      return new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
     }
+
+    if (url.pathname === '/api/db' || url.pathname === '/api/db/meta' || url.pathname === '/api/db/timing' || url.pathname.startsWith('/api/db/first/')) return handleDb(request, env, url);
 
     const route = await describeRoute(url.pathname, env);
     if (route) {
