@@ -11,6 +11,11 @@ Source of the records: Nissan's own FAST parts and service microfiche. Records s
 - [Paint index and reference tools](https://gtr-registry.org/tools): factory paint codes and colour names.
 - [Silvia, 180SX, Stagea and 300ZX records](https://gtr-registry.org/legends)
 
+## GT-R production numbers
+- [How many R32 GT-Rs were built?](https://gtr-registry.org/r32-gt-r-production-numbers): grade and colour counts from 43,895 factory records.
+- [How many R33 GT-Rs were built?](https://gtr-registry.org/r33-gt-r-production-numbers): grade and colour counts from 16,560 factory records.
+- [How many R34 GT-Rs were built?](https://gtr-registry.org/r34-gt-r-production-numbers): grade and colour counts from 11,474 factory records.
+
 ## Models (each page lists record counts, years, engine and chassis code)
 - [Nissan GT-R (R35)](https://gtr-registry.org/model/R35): 2007 – 2016, VR38DETT 3.8L Twin-Turbo V6, 27,323 factory records.
 - [Nissan Skyline GT-R (BNR34)](https://gtr-registry.org/model/BNR34): 1999 – 2002, RB26DETT 2.6L Twin-Turbo I6 (280 PS / 276 hp), 11,474 factory records.

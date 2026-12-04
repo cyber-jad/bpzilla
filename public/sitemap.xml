@@ -324,4 +324,13 @@
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://gtr-registry.org/r32-gt-r-production-numbers</loc>
+  </url>
+  <url>
+    <loc>https://gtr-registry.org/r33-gt-r-production-numbers</loc>
+  </url>
+  <url>
+    <loc>https://gtr-registry.org/r34-gt-r-production-numbers</loc>
+  </url>
 </urlset>
