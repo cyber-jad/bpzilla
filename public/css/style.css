@@ -118,7 +118,7 @@ body {
 }
 
 /* Typography Utilities */
-h1, h2, h3, h4, .font-display {
+h1, h2, h3, h4, .font-display, .brand-wordmark {
   font-family: var(--font-display);
   letter-spacing: 0.5px;
   text-transform: uppercase;
@@ -243,7 +243,8 @@ h1, h2, h3, h4, .font-display {
   color: #e6232a;
 }
 
-.brand-text-group h1 {
+.brand-text-group h1,
+.brand-text-group .brand-wordmark {
   font-size: 1.15rem;
   color: var(--text-primary);
   line-height: 1.1;
@@ -1193,7 +1194,8 @@ h1, h2, h3, h4, .font-display {
   .brand-container {
     max-width: 100%;
   }
-  .brand-text-group h1 {
+  .brand-text-group h1,
+  .brand-text-group .brand-wordmark {
     font-size: 0.92rem;
     white-space: nowrap;
     max-width: 100%;
@@ -1319,3 +1321,10 @@ h1, h2, h3, h4, .font-display {
     text-align: left !important;
   }
 }
+
+/* Plain-HTML heading and intro the edge worker puts at the top of model and section pages. */
+.seo-intro { max-width: 960px; margin: 0 auto 20px; padding: 0 4px; }
+.seo-intro h1 { font-size: 1.5rem; line-height: 1.2; margin: 0 0 8px; }
+.seo-intro p { margin: 0 0 8px; color: var(--text-secondary, inherit); line-height: 1.55; }
+.seo-intro .seo-links { font-size: 0.9rem; }
+.seo-intro a { text-decoration: underline; }

@@ -17,6 +17,35 @@ Source of the records: Nissan's own FAST parts and service microfiche. Records s
 - [How many R33 GT-Rs were built?](https://gtr-registry.org/r33-gt-r-production-numbers): grade and colour counts from 16,560 factory records.
 - [How many R34 GT-Rs were built?](https://gtr-registry.org/r34-gt-r-production-numbers): grade and colour counts from 11,474 factory records.
 
+## GT-R by build year and VIN
+- [2007 R35 GT-R](https://gtr-registry.org/r35-gt-r-2007-production): 1,289 factory records by month, colour and grade.
+- [2008 R35 GT-R](https://gtr-registry.org/r35-gt-r-2008-production): 8,220 factory records by month, colour and grade.
+- [2009 R35 GT-R](https://gtr-registry.org/r35-gt-r-2009-production): 5,108 factory records by month, colour and grade.
+- [2010 R35 GT-R](https://gtr-registry.org/r35-gt-r-2010-production): 2,357 factory records by month, colour and grade.
+- [2011 R35 GT-R](https://gtr-registry.org/r35-gt-r-2011-production): 2,767 factory records by month, colour and grade.
+- [2012 R35 GT-R](https://gtr-registry.org/r35-gt-r-2012-production): 3,529 factory records by month, colour and grade.
+- [2013 R35 GT-R](https://gtr-registry.org/r35-gt-r-2013-production): 2,689 factory records by month, colour and grade.
+- [2014 R35 GT-R](https://gtr-registry.org/r35-gt-r-2014-production): 598 factory records by month, colour and grade.
+- [2015 R35 GT-R](https://gtr-registry.org/r35-gt-r-2015-production): 622 factory records by month, colour and grade.
+- [2016 R35 GT-R](https://gtr-registry.org/r35-gt-r-2016-production): 142 factory records by month, colour and grade.
+- [1989 R32 GT-R](https://gtr-registry.org/r32-gt-r-1989-production): 5,002 factory records by month, colour and grade.
+- [1990 R32 GT-R](https://gtr-registry.org/r32-gt-r-1990-production): 9,232 factory records by month, colour and grade.
+- [1991 R32 GT-R](https://gtr-registry.org/r32-gt-r-1991-production): 7,367 factory records by month, colour and grade.
+- [1992 R32 GT-R](https://gtr-registry.org/r32-gt-r-1992-production): 7,644 factory records by month, colour and grade.
+- [1993 R32 GT-R](https://gtr-registry.org/r32-gt-r-1993-production): 6,349 factory records by month, colour and grade.
+- [1994 R32 GT-R](https://gtr-registry.org/r32-gt-r-1994-production): 8,301 factory records by month, colour and grade.
+- [1994 R33 GT-R](https://gtr-registry.org/r33-gt-r-1994-production): 829 factory records by month, colour and grade.
+- [1995 R33 GT-R](https://gtr-registry.org/r33-gt-r-1995-production): 8,442 factory records by month, colour and grade.
+- [1996 R33 GT-R](https://gtr-registry.org/r33-gt-r-1996-production): 3,651 factory records by month, colour and grade.
+- [1997 R33 GT-R](https://gtr-registry.org/r33-gt-r-1997-production): 2,600 factory records by month, colour and grade.
+- [1998 R33 GT-R](https://gtr-registry.org/r33-gt-r-1998-production): 1,038 factory records by month, colour and grade.
+- [1998 R34 GT-R](https://gtr-registry.org/r34-gt-r-1998-production): 533 factory records by month, colour and grade.
+- [1999 R34 GT-R](https://gtr-registry.org/r34-gt-r-1999-production): 5,163 factory records by month, colour and grade.
+- [2000 R34 GT-R](https://gtr-registry.org/r34-gt-r-2000-production): 1,880 factory records by month, colour and grade.
+- [2001 R34 GT-R](https://gtr-registry.org/r34-gt-r-2001-production): 2,166 factory records by month, colour and grade.
+- [2002 R34 GT-R](https://gtr-registry.org/r34-gt-r-2002-production): 1,732 factory records by month, colour and grade.
+- [How to read a GT-R VIN or frame number, and look up the factory record.](https://gtr-registry.org/gt-r-vin-decoder): How to read a GT-R VIN or frame number, and look up the factory record.
+
 ## Models (each page lists record counts, years, engine and chassis code)
 - [Nissan GT-R (R35)](https://gtr-registry.org/model/R35): 2007 – 2016, VR38DETT 3.8L Twin-Turbo V6, 27,323 factory records.
 - [Nissan Skyline GT-R (BNR34)](https://gtr-registry.org/model/BNR34): 1999 – 2002, RB26DETT 2.6L Twin-Turbo I6 (280 PS / 276 hp), 11,474 factory records.

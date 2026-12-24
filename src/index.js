@@ -194,6 +194,36 @@ async function getColorBreakdown(env) {
   return colorIndex;
 }
 
+let yearIndex = null;      // cached per isolate; written by build_year_data.mjs
+
+async function getYearBreakdown(env) {
+  if (yearIndex) return yearIndex;
+  try {
+    const res = await env.ASSETS.fetch(new Request(`${SITE}/data/yearBreakdown.json`));
+    if (!res.ok) return null;
+    yearIndex = await res.json();
+  } catch {
+    yearIndex = null;
+  }
+  return yearIndex;
+}
+
+// The four GT-Rs have static production pages (build_gtr_pages.js, build_seo_pages.js).
+const GTR_PAGES = {
+  R35:    { gen: 'r35', short: 'R35 GT-R', hunter: '' },
+  BNR32:  { gen: 'r32', short: 'R32 GT-R', hunter: 'nissan-skyline-gt-r-r32-import-guide' },
+  BCNR33: { gen: 'r33', short: 'R33 GT-R', hunter: 'nissan-skyline-gt-r-r33-import-guide' },
+  BNR34:  { gen: 'r34', short: 'R34 GT-R', hunter: 'nissan-skyline-gt-r-r34-import-guide' }
+};
+
+const SECTION_INTROS = {
+  '/stats': ['Nissan production statistics and rarity', 'How many Skylines, Silvias, Stagea and 300ZX were built, split by model, grade, factory colour and build year, counted from the Nissan FAST microfiche records. Pick a model to see its rarest colours and grades.'],
+  '/decoder': ['Nissan factory build plate decoder', 'Type a Nissan model code or frame number from the build plate to see what it means: body, engine, grade, transmission, paint and factory options. For GT-R number formats see the GT-R VIN and frame number decoder guide.'],
+  '/history': ['Skyline and GT-R history by generation', 'The Skyline story from the R30 to the R34 and the R35 GT-R, with the production counts the factory records show for each generation.'],
+  '/tools': ['Nissan paint index and reference tools', 'Look up Nissan factory paint codes and colour names, and use the reference tools built on the factory records.'],
+  '/legends': ['Silvia, 180SX, Stagea and 300ZX factory records', 'Factory records for the S13, S14 and S15 Silvia, the 180SX, the Stagea and the Z32 300ZX: build dates, grades, paint codes and options.']
+};
+
 // Turns a model's real color/grade breakdown into a sentence worth indexing
 // -- the top factory colors by production count, spelled out with real
 // numbers rather than left to a client-side chart a crawler never sees.
@@ -239,6 +269,7 @@ async function describeRoute(pathname, env) {
       view: r.view,
       canonical: `${SITE}${decoded}`,
       title: `${r.title} | GTR Registry`,
+      sectionPath: decoded,
       description:
         `${r.title} across ${total} Nissan factory records read from the ` +
         `Nissan FAST microfiche — Skyline, Silvia, Stagea and 300ZX.`
@@ -252,6 +283,14 @@ async function describeRoute(pathname, env) {
     const m = index && index.models[key];
     if (!m) return null;
     const colors = await getColorBreakdown(env);
+    const yearsData = await getYearBreakdown(env);
+    const ye = yearsData && yearsData.models[key];
+    const peak = ye && ye.years.length ? ye.years.reduce((a, b) => (b.count > a.count ? b : a)) : null;
+    const cb = colors && colors.models[key];
+    const related = Object.entries(index.models)
+      .filter(([k, x]) => k !== key && x.years === m.years)
+      .sort((a, b) => b[1].count - a[1].count).slice(0, 6)
+      .map(([k, x]) => ({ key: k, name: x.name }));
     // description stays short — it is what withMetadata puts straight into
     // <meta name="description">, and a search snippet gets cut off past
     // ~154 characters (see the "shorten meta description" fix this already
@@ -269,6 +308,11 @@ async function describeRoute(pathname, env) {
       model: key,
       modelName: m.name,
       count: m.count,
+      peak,
+      topColor: cb && cb.colors && cb.colors[0],
+      topGrade: cb && cb.grades && cb.grades[0],
+      related,
+      gtr: GTR_PAGES[key] || null,
       years: m.years,
       engine: m.engine,
       body: m.body,
@@ -343,6 +387,47 @@ async function describeRoute(pathname, env) {
  * because /data/ answers 403 to anything without a same-site referer and
  * advertising a download that refuses to serve is worse than none.
  */
+function faqFor(route) {
+  if (!route.model || route.chassis) return [];
+  const short = route.gtr ? route.gtr.short : route.modelName;
+  const out = [[
+    `How many ${short}s are in the factory records?`,
+    `GTR Registry holds ${n(route.count)} factory records for the ${route.modelName}${route.years ? `, built ${route.years}` : ''}${route.peak ? `. The busiest build year was ${route.peak.year} with ${n(route.peak.count)} cars` : ''}. Counts come from Nissan's FAST microfiche records and can differ slightly from published totals.`
+  ]];
+  if (route.topColor) out.push([`What is the most common ${short} colour?`, `${route.topColor.name} (${route.topColor.code}) with ${n(route.topColor.count)} cars, ${route.topColor.percent}% of the ${route.modelName} records.`]);
+  if (route.topGrade) out.push([`What is the most common ${short} grade?`, `${route.topGrade.grade} with ${n(route.topGrade.count)} cars, ${route.topGrade.percent}% of the ${route.modelName} records.`]);
+  if (route.engine) out.push([`What engine does the ${short} have?`, `${route.engine}.`]);
+  return out;
+}
+
+function introFor(route) {
+  if (route.sectionPath && SECTION_INTROS[route.sectionPath]) {
+    const [h, p] = SECTION_INTROS[route.sectionPath];
+    return `<h1>${esc(h)}</h1><p>${esc(p)}</p>`;
+  }
+  if (!route.model || route.chassis) return '';
+  const g = route.gtr;
+  const para = `GTR Registry holds ${n(route.count)} Nissan factory records for the ${route.modelName}${route.years ? `, built ${route.years}` : ''}${route.engine ? `, with the ${route.engine}` : ''}. ` +
+    (route.peak ? `Production peaked in ${route.peak.year} with ${n(route.peak.count)} cars. ` : '') +
+    (route.topColor ? `The most common factory colour is ${route.topColor.name} (${route.topColor.code}), ${route.topColor.percent}% of cars. ` : '') +
+    (route.topGrade ? `The most common grade is ${route.topGrade.grade}, ${route.topGrade.percent}%. ` : '') +
+    'Search a chassis number below for its build date, grade, paint code and options.';
+  const links = [];
+  if (g) {
+    links.push(`<a href="/${g.gen}-gt-r-production-numbers">How many ${esc(g.short)}s were built</a>`);
+    if (route.peak) links.push(`<a href="/${g.gen}-gt-r-${route.peak.year}-production">${route.peak.year} ${esc(g.short)} production</a>`);
+    links.push('<a href="/gt-r-vin-decoder">GT-R VIN and frame number decoder</a>');
+  }
+  links.push('<a href="/decoder">Build plate decoder</a>');
+  const rel = (route.related || []).map((r) => `<a href="/model/${esc(r.key)}">${esc(r.name)}</a>`).join(' · ');
+  const guide = g && g.hunter ? g.hunter : '';
+  const buy = `<a href="https://jdmhunter.net/${guide}?utm_source=gtr-registry&amp;utm_medium=page&amp;utm_campaign=model-page">${g ? `JDM Hunter's ${esc(g.short)} import guide` : 'Importing a Japanese-market car? See JDM Hunter'}</a>`;
+  return `<h1>${esc(route.modelName)} factory records and production numbers</h1><p>${esc(para)}</p>` +
+    `<p class="seo-links">${links.join(' · ')}</p>` +
+    (rel ? `<p class="seo-links">Same generation: ${rel}</p>` : '') +
+    `<p class="seo-links">${buy}</p>`;
+}
+
 function structuredData(route) {
   const graph = [];
   const crumbs = [{ name: 'Home', item: `${SITE}/` }];
@@ -388,6 +473,15 @@ function structuredData(route) {
     });
   }
 
+  const faq = faqFor(route);
+  if (faq.length) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${route.canonical}#faq`,
+      mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
+    });
+  }
+
   return { '@context': 'https://schema.org', '@graph': graph };
 }
 
@@ -407,7 +501,15 @@ function withMetadata(response, route) {
   // of bug entirely.
   const ld = JSON.stringify(structuredData(route)).replace(/<\//g, '<\\/');
 
-  return new HTMLRewriter()
+  const intro = introFor(route);
+  const rw = new HTMLRewriter();
+  if (intro) {
+    // One real H1 per page: the wordmark in the header is a logo, so on these pages it steps down to a div and the
+    // page's own heading and intro (plain HTML, visible to every crawler) lead the content.
+    rw.on('.brand-text-group h1', { element(el) { el.tagName = 'div'; el.setAttribute('class', 'brand-wordmark'); } })
+      .on('main.main-content', { element(el) { el.prepend(`<section class="seo-intro">${intro}</section>`, { html: true }); } });
+  }
+  return rw
     .on('head', {
       element(el) {
         el.append(`<script type="application/ld+json">${ld}</script>`, { html: true });

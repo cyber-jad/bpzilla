@@ -4,6 +4,7 @@ const fs = require('fs');
 const bd = JSON.parse(fs.readFileSync('public/data/colorBreakdown.json', 'utf8')).models;
 const mm = JSON.parse(fs.readFileSync('public/data/models.json', 'utf8')).models;
 const HOST = 'https://gtr-registry.org';
+const yb = JSON.parse(fs.readFileSync('public/data/yearBreakdown.json', 'utf8')).models;
 const CARS = [
   { key: 'R35', gen: 'R35', short: 'R35 GT-R', name: 'Nissan GT-R (R35)', hunter: '' },
   { key: 'BNR32', gen: 'R32', short: 'R32 GT-R', name: 'Nissan Skyline GT-R (BNR32)', hunter: 'nissan-skyline-gt-r-r32-import-guide' },
@@ -26,6 +27,7 @@ for (const c of CARS) {
   ];
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    { '@type': 'BreadcrumbList', itemListElement: [['GTR Registry', `${HOST}/`], [`${c.short} production numbers`, `${HOST}/${slug(c)}`]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
     { '@type': 'WebPage', name: title, url: `${HOST}/${slug(c)}`, isPartOf: { '@type': 'WebSite', name: 'GTR Registry', url: HOST } }
   ] };
   const rows = (arr, a, b2) => arr.map((x) => `<tr><td>${esc(x[a])}</td><td>${n(x.count)}</td><td>${x.percent}%</td></tr>`).join('');
@@ -51,8 +53,11 @@ for (const c of CARS) {
   <table><tr><th>Grade</th><th>Records</th><th>Share</th></tr>${rows(g, 'grade')}</table>
   <h2>Most common ${esc(c.short)} colours</h2>
   <table><tr><th>Colour</th><th>Records</th><th>Share</th></tr>${col.map((x) => `<tr><td>${esc(x.name)} (${esc(x.code)})</td><td>${n(x.count)}</td><td>${x.percent}%</td></tr>`).join('')}</table>
+  <h2>${esc(c.short)} production by year</h2>
+  <table><tr><th>Build year</th><th>Records</th></tr>${yb[c.key].years.filter((y) => y.count >= 20).map((y) => `<tr><td><a href="/${c.gen.toLowerCase()}-gt-r-${y.year}-production">${y.year} ${esc(c.short)}</a></td><td>${n(y.count)}</td></tr>`).join('')}</table>
   <p>Source: Nissan FAST microfiche factory records. These are records of cars as the factory built them, not later history.${c.key === 'R35' ? ' The R35 records stop at March 2016; later cars (T-spec, 50th Anniversary and others) are not in the archive yet.' : ''} Look up an individual chassis number on the <a href="/model/${c.key}">${esc(c.name)} page</a>.</p>
   <p>Thinking of buying one? See <a href="https://jdmhunter.net/${c.hunter}?utm_source=gtr-registry&amp;utm_medium=page&amp;utm_campaign=production-numbers">${c.hunter ? `JDM Hunter's ${esc(c.short)} import guide` : 'JDM Hunter'}</a>.</p>
+  <p>Reading a chassis number? See the <a href="/gt-r-vin-decoder">GT-R VIN and frame number decoder</a>.</p>
   <p>${CARS.filter((o) => o !== c).map((o) => `<a href="/${slug(o)}">${esc(o.short)} production numbers</a>`).join(' · ')}</p>
 </main>
 </body>
