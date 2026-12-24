@@ -1,0 +1,455 @@
+{
+  "m": "R35",
+  "kind": "model-year reference — NOT per-car FAST/VINDAT records",
+  "scope": "R35 GT-R, 2016 facelift onward (2017MY) through end of production 2025",
+  "built": "2026-09-07",
+  "builtBy": "bpzilla research pass (public sources, cross-checked)",
+  "why": "The per-car FAST frame data this project harvests from japancats.ru stops dead at serial 80,018 = March 2016 (a real catalogue-pressing cutoff, re-verified live 2026-09-07: serials 80,100 / 85,000 / 90,000 / 100,000 all miss). Amayama has a newer copy but is CAPTCHA-gated. So the 2016+ tail cannot be scraped by the existing method. This file is the honest alternative: verified model-year / grade / paint / special-edition REFERENCE data from public sources, cross-checked, NOT per-car rows. It does not pretend to be VINDAT records and must not be merged into the fast_r35*.json files. The clean route to real per-car 2016+ rows remains a newer FAST pressing run through extract_vindat.js.",
+  "confidenceLegend": {
+    "high": "agreed by >=2 independent sources or a manufacturer press release",
+    "medium": "single reputable source; not yet cross-checked",
+    "low": "inferred / partial"
+  },
+  "powerByGrade": [
+    {
+      "grade": "standard (Premium / Pure / Black / Track)",
+      "years": "2017-2025",
+      "ps": 570,
+      "hpSae": 565,
+      "kw": 419,
+      "nm": 633,
+      "lbft": 467,
+      "redlineRpm": 7100,
+      "confidence": "high",
+      "src": [
+        "wikipedia",
+        "kbb",
+        "carfolio"
+      ]
+    },
+    {
+      "grade": "NISMO",
+      "years": "2017-2025",
+      "ps": 600,
+      "hpSae": 592,
+      "kw": 441,
+      "nm": 652,
+      "lbft": 481,
+      "redlineRpm": 7100,
+      "confidence": "high",
+      "src": [
+        "automobile-catalog",
+        "carfolio",
+        "supercars.net"
+      ]
+    }
+  ],
+  "modelYears": [
+    {
+      "my": 2017,
+      "event": "2016 facelift (second facelift)",
+      "changes": "V-motion grille, reshaped front/rear fascias for cooling, strengthened hood, reshaped C-pillars, +20hp to 565hp, redline 7000->7100, titanium exhaust, Active Noise Cancellation, acoustic windshield, 8-inch infotainment, carbon console.",
+      "grades": [
+        "Premium",
+        "Track Edition",
+        "NISMO"
+      ],
+      "confidence": "high",
+      "src": [
+        "wikipedia",
+        "kbb",
+        "pistonheads"
+      ]
+    },
+    {
+      "my": 2018,
+      "event": "minor",
+      "changes": "Pure grade offered as US entry point (later dropped); carry-over mechanicals.",
+      "grades": [
+        "Pure",
+        "Premium",
+        "Track Edition",
+        "NISMO"
+      ],
+      "confidence": "medium",
+      "src": [
+        "nissan-press",
+        "insidehook"
+      ]
+    },
+    {
+      "my": 2019,
+      "event": "minor",
+      "changes": "Carry-over.",
+      "grades": [
+        "Premium",
+        "Track Edition",
+        "NISMO"
+      ],
+      "confidence": "medium",
+      "src": [
+        "wikipedia"
+      ]
+    },
+    {
+      "my": 2020,
+      "event": "2019 update",
+      "changes": "+5% turbo response, shift time down to 0.15s, new lightweight forged wheels, Bayside Blue (RCB) reintroduced (from R34), 50th Anniversary Edition launched.",
+      "grades": [
+        "Premium",
+        "Track Edition",
+        "NISMO",
+        "50th Anniversary"
+      ],
+      "confidence": "high",
+      "src": [
+        "wikipedia",
+        "nissan-press"
+      ]
+    },
+    {
+      "my": 2021,
+      "event": "T-spec introduced",
+      "changes": "GT-R T-spec limited grade (Millennium Jade / Midnight Purple); NISMO Special Edition (Stealth Gray). No 2022 model year in North America.",
+      "grades": [
+        "Premium",
+        "Track Edition",
+        "NISMO",
+        "NISMO Special Edition",
+        "T-spec"
+      ],
+      "confidence": "high",
+      "src": [
+        "nissan-press",
+        "wikipedia"
+      ]
+    },
+    {
+      "my": 2022,
+      "event": "JDM/EU wind-down",
+      "changes": "JDM limited: GT-R Premium edition T-spec and GT-R Track edition engineered by NISMO T-spec, 100 units total. EU/UK deliveries concluded ~Mar 2022; JDM orders closed May 2022.",
+      "grades": [
+        "Premium edition T-spec",
+        "Track edition engineered by NISMO T-spec"
+      ],
+      "confidence": "high",
+      "src": [
+        "nissan-press",
+        "wikipedia"
+      ]
+    },
+    {
+      "my": 2024,
+      "event": "2023 facelift (final generation)",
+      "changes": "Minor cosmetic only (front/rear bumpers, grille, rear wing), improved downforce without added drag, NO mechanical change. NA sales resumed Q2-Q3 2023.",
+      "grades": [
+        "Premium",
+        "T-spec",
+        "NISMO",
+        "Track Edition (JDM only)"
+      ],
+      "confidence": "high",
+      "src": [
+        "wikipedia",
+        "hagerty"
+      ]
+    },
+    {
+      "my": 2025,
+      "event": "final year",
+      "changes": "Final US editions: T-spec Takumi and Skyline Edition. Last R35 built 2025-08-26 at Tochigi: a Premium T-spec in Midnight Purple.",
+      "grades": [
+        "Premium",
+        "T-spec",
+        "T-spec Takumi",
+        "Skyline Edition",
+        "NISMO"
+      ],
+      "confidence": "high",
+      "src": [
+        "nissan-press",
+        "wikipedia",
+        "motor1"
+      ]
+    }
+  ],
+  "paint": [
+    {
+      "code": "QAB",
+      "name": "Pearl White TriCoat",
+      "alt": [
+        "Brilliant White Pearl"
+      ],
+      "years": "2016-2024",
+      "confidence": "high",
+      "src": [
+        "importarchive",
+        "2009gtr"
+      ]
+    },
+    {
+      "code": "KAB",
+      "name": "Super Silver (Quadcoat)",
+      "alt": [
+        "Ultimate Metal Silver"
+      ],
+      "years": "2016-2024",
+      "confidence": "high",
+      "src": [
+        "importarchive",
+        "2009gtr"
+      ]
+    },
+    {
+      "code": "GAG",
+      "name": "Jet Black Pearl",
+      "alt": [
+        "Nebula Opal Black",
+        "Meteor Flake Black Pearl"
+      ],
+      "years": "2016-2024",
+      "confidence": "high",
+      "src": [
+        "importarchive",
+        "2009gtr",
+        "project:fast_r35_ext"
+      ]
+    },
+    {
+      "code": "A54",
+      "name": "Solid Red",
+      "alt": [
+        "Vibrant Red"
+      ],
+      "years": "2016-2024",
+      "confidence": "high",
+      "src": [
+        "importarchive",
+        "2009gtr"
+      ]
+    },
+    {
+      "code": "KAD",
+      "name": "Gun Metallic",
+      "alt": [
+        "Gunmetal",
+        "Dark Metal Gray"
+      ],
+      "years": "2016-2020, 2024",
+      "confidence": "high",
+      "src": [
+        "importarchive",
+        "2009gtr"
+      ]
+    },
+    {
+      "code": "RAY",
+      "name": "Deep Blue Pearl",
+      "alt": [
+        "Aurora Flare Blue Pearl"
+      ],
+      "years": "2016-2019",
+      "confidence": "high",
+      "src": [
+        "importarchive",
+        "2009gtr"
+      ]
+    },
+    {
+      "code": "RCB",
+      "name": "Bayside Blue (Quadcoat)",
+      "alt": [],
+      "years": "2020 (50th Anniversary), 2021, 2023-2024 (Skyline Edition)",
+      "note": "R35 Bayside Blue is RCB; distinct from the R34 Bayside Blue code TV2 — heritage name, different formula.",
+      "confidence": "high",
+      "src": [
+        "importarchive",
+        "2009gtr"
+      ]
+    },
+    {
+      "code": "KCE",
+      "name": "Stealth Gray",
+      "alt": [
+        "Stealth Grey"
+      ],
+      "years": "2021 (NISMO Special Edition), 2024 (T-spec)",
+      "confidence": "high",
+      "src": [
+        "importarchive",
+        "2009gtr"
+      ]
+    },
+    {
+      "code": "JW0",
+      "name": "Millennium Jade Metallic",
+      "alt": [],
+      "years": "2021 (T-spec), 2024 (T-spec)",
+      "note": "Heritage colour from R34 GT-R V-Spec II Nur; first R35 US offering in 2021.",
+      "confidence": "high",
+      "src": [
+        "importarchive",
+        "2009gtr",
+        "nissan-press"
+      ]
+    },
+    {
+      "code": "DAP",
+      "name": "Midnight Purple",
+      "alt": [],
+      "years": "2021 (T-spec), 2024 (T-spec & T-spec Takumi)",
+      "note": "Modern interpretation of R34 Midnight Purple III. R35 code is DAP — CONFIRMED by paintref, touchupdirect and ImportArchive (verified 2026-09-07). Do NOT confuse with the R34 Midnight Purple III code LX0 (earlier variants LP2/LV4).",
+      "confidence": "high",
+      "src": [
+        "importarchive",
+        "paintref",
+        "touchupdirect",
+        "nissanusa"
+      ]
+    }
+  ],
+  "specialEditions": [
+    {
+      "name": "GT-R 50th Anniversary Edition",
+      "years": "2020",
+      "market": "global",
+      "paint": [
+        "RCB Bayside Blue w/ white stripes",
+        "QAB Pearl White w/ stripes",
+        "KAB Super Silver w/ stripes"
+      ],
+      "power": "standard 565hp (also offered as Track/NISMO with 50th treatment)",
+      "features": [
+        "commemorative badging",
+        "special interior stitching",
+        "+$8,500 over Premium (US)"
+      ],
+      "productionLimit": "not stated in sources checked",
+      "confidence": "high",
+      "src": [
+        "wikipedia",
+        "nissan-press",
+        "automobile-catalog"
+      ]
+    },
+    {
+      "name": "GT-R T-spec",
+      "years": "2021-2022",
+      "market": "JDM + US (limited)",
+      "paint": [
+        "JW0 Millennium Jade",
+        "DAP Midnight Purple"
+      ],
+      "features": [
+        "carbon-fibre roof",
+        "gold/bronze RAYS forged wheels",
+        "carbon-ceramic brakes",
+        "wider (NISMO-type) front fenders",
+        "Mori Green Alcantara interior accents"
+      ],
+      "productionLimit": "limited (exact number not stated for 2021)",
+      "confidence": "high",
+      "src": [
+        "nissan-press",
+        "wikipedia"
+      ]
+    },
+    {
+      "name": "GT-R Premium edition T-spec + Track edition engineered by NISMO T-spec (JDM)",
+      "years": "2022",
+      "market": "JDM",
+      "paint": [
+        "JW0 Millennium Jade",
+        "DAP Midnight Purple"
+      ],
+      "features": [
+        "carbon-ceramic brakes",
+        "carbon-fibre rear spoiler",
+        "exclusive engine cover",
+        "exclusive badges"
+      ],
+      "productionLimit": "100 units total (both grades combined)",
+      "confidence": "high",
+      "src": [
+        "nissan-press"
+      ]
+    },
+    {
+      "name": "GT-R NISMO Special Edition",
+      "years": "2021, 2024",
+      "market": "global",
+      "paint": [
+        "KCE Stealth Gray (signature)"
+      ],
+      "power": "600 PS / 592 hp / 481 lb-ft",
+      "features": [
+        "clear-coated carbon-fibre hood (with NACA-like duct)",
+        "hand-assembled & balanced engine",
+        "red-accented RAYS wheels",
+        "exclusive engine cover"
+      ],
+      "productionLimit": "not stated in sources checked",
+      "confidence": "high",
+      "src": [
+        "hagerty",
+        "nissan-press"
+      ]
+    },
+    {
+      "name": "GT-R T-spec Takumi Edition",
+      "years": "2024-2025 (final)",
+      "market": "US exclusive",
+      "paint": [
+        "DAP Midnight Purple"
+      ],
+      "interior": "Mori Green",
+      "features": [
+        "NISMO carbon-ceramic brakes",
+        "gold-painted NISMO 20-inch RAYS forged wheels",
+        "NISMO-tuned VDC",
+        "wider front fenders"
+      ],
+      "productionLimit": "fewer than 200 units (Midnight Purple)",
+      "confidence": "high",
+      "src": [
+        "motor1",
+        "nissan-press",
+        "importarchive"
+      ]
+    },
+    {
+      "name": "GT-R Skyline Edition",
+      "years": "2024-2025 (final)",
+      "market": "US exclusive",
+      "paint": [
+        "RCB Bayside Blue"
+      ],
+      "interior": "Sora Blue",
+      "features": [
+        "Bayside Blue exterior",
+        "Sora Blue interior scheme"
+      ],
+      "productionLimit": "fewer than 200 units",
+      "confidence": "high",
+      "src": [
+        "motor1",
+        "nissan-press",
+        "importarchive"
+      ]
+    }
+  ],
+  "productionEnd": {
+    "lastCarDate": "2025-08-26",
+    "plant": "Tochigi, Japan",
+    "lastCarSpec": "Premium T-spec, Midnight Purple",
+    "totalR35Units": "~48,000 over 18 years (approximate, per Wikipedia)",
+    "reasonsCited": [
+      "rising costs",
+      "stricter (noise/emissions/side-impact) regulations"
+    ],
+    "confidence": "high",
+    "src": [
+      "wikipedia"
+    ]
+  }
+}

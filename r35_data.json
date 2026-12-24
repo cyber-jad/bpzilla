@@ -1,0 +1,405 @@
+{
+  "model_overview": {
+    "make": "Nissan",
+    "model": "GT-R",
+    "generation": "R35",
+    "chassis_code": "CBA-R35",
+    "production_years": "2007–Present",
+    "specifications": {
+      "engine": "VR38DETT",
+      "engine_details": "3.8-liter twin-turbocharged V6 (hand-assembled)",
+      "transmission": "GR6 Dual-Clutch 6-speed",
+      "drivetrain": "All-Wheel Drive (rear-mounted transaxle layout)"
+    }
+  },
+  "production_statistics": {
+    "total_units_produced": 37495,
+    "status": "Confirmed (100%)",
+    "total_variants_tracked": 45,
+    "total_factory_colours": 20,
+    "total_chassis_range_records": 128,
+    "special_models_tracked": 28,
+    "market_regions_tracked": 9
+  },
+  "key_highlights": {
+    "rarest_colour": {
+      "name": "Ultimate Opal White",
+      "paint_code": "QAG",
+      "hex_code": "#e8e6de",
+      "units_produced": 25,
+      "share_percentage": 0.1
+    },
+    "most_popular_colour": {
+      "name": "Pearl White",
+      "paint_code": "QAB",
+      "hex_code": "#f0ece0",
+      "units_produced": 8416,
+      "share_percentage": 22.4
+    },
+    "rarest_variant": {
+      "name": "SpecV (MY09)",
+      "units_produced": 2,
+      "share_percentage": 0.01
+    },
+    "regional_subset_highlight": {
+      "region": "Australia / New Zealand",
+      "period": "MY09–MY12",
+      "units": 544,
+      "share_percentage": 1.5
+    }
+  },
+  "usa_msrp_history": {
+    "notes": "Base MSRP in USD, excludes destination charges",
+    "model_years": [
+      "MY09",
+      "MY10",
+      "MY11",
+      "MY12",
+      "MY13",
+      "MY14",
+      "MY15",
+      "MY16",
+      "MY17",
+      "MY18",
+      "MY19",
+      "MY20",
+      "MY21",
+      "MY21.5",
+      "MY23",
+      "MY24",
+      "MY24.5"
+    ],
+    "pricing_by_trim": {
+      "GT-R (Base)": {
+        "MY09": "$69,850",
+        "MY10": null,
+        "MY11": null,
+        "MY12": null,
+        "MY13": null,
+        "MY14": null,
+        "MY15": null,
+        "MY16": null,
+        "MY17": null,
+        "MY18": null,
+        "MY19": null,
+        "MY20": null,
+        "MY21": null,
+        "MY21.5": null,
+        "MY23": null,
+        "MY24": null,
+        "MY24.5": null
+      },
+      "Premium Edition": {
+        "MY09": "$71,900",
+        "MY10": "$83,040",
+        "MY11": "$84,060",
+        "MY12": "$89,950",
+        "MY13": "$96,820",
+        "MY14": "$99,590",
+        "MY15": "$101,770",
+        "MY16": "$101,770",
+        "MY17": "$109,990",
+        "MY18": "$110,490",
+        "MY19": "$110,540",
+        "MY20": "$113,540",
+        "MY21": "$113,540",
+        "MY21.5": "$113,540",
+        "MY23": "$116,040",
+        "MY24": "$120,990",
+        "MY24.5": null
+      },
+      "Pure Edition": {
+        "MY09": null,
+        "MY10": null,
+        "MY11": null,
+        "MY12": null,
+        "MY13": null,
+        "MY14": null,
+        "MY15": null,
+        "MY16": null,
+        "MY17": null,
+        "MY18": "$99,990",
+        "MY19": "$99,990",
+        "MY20": null,
+        "MY21": null,
+        "MY21.5": null,
+        "MY23": null,
+        "MY24": null,
+        "MY24.5": null
+      },
+      "Black Edition": {
+        "MY09": null,
+        "MY10": null,
+        "MY11": null,
+        "MY12": "$95,100",
+        "MY13": "$106,320",
+        "MY14": "$109,300",
+        "MY15": "$111,510",
+        "MY16": "$111,510",
+        "MY17": null,
+        "MY18": null,
+        "MY19": null,
+        "MY20": null,
+        "MY21": null,
+        "MY21.5": null,
+        "MY23": null,
+        "MY24": null,
+        "MY24.5": null
+      },
+      "Track Edition": {
+        "MY09": null,
+        "MY10": null,
+        "MY11": null,
+        "MY12": null,
+        "MY13": null,
+        "MY14": "$115,710",
+        "MY15": null,
+        "MY16": null,
+        "MY17": "$127,990",
+        "MY18": "$128,490",
+        "MY19": "$128,540",
+        "MY20": "$145,540",
+        "MY21": null,
+        "MY21.5": null,
+        "MY23": null,
+        "MY24": null,
+        "MY24.5": null
+      },
+      "GT-R Nismo": {
+        "MY09": null,
+        "MY10": null,
+        "MY11": null,
+        "MY12": null,
+        "MY13": null,
+        "MY14": null,
+        "MY15": "$149,900",
+        "MY16": "$149,900",
+        "MY17": "$176,585",
+        "MY18": "$175,490",
+        "MY19": "$175,540",
+        "MY20": "$210,740",
+        "MY21": "$210,740",
+        "MY21.5": "$210,740",
+        "MY23": "$215,740",
+        "MY24": "$220,990",
+        "MY24.5": null
+      },
+      "Premium T-Spec": {
+        "MY09": null,
+        "MY10": null,
+        "MY11": null,
+        "MY12": null,
+        "MY13": null,
+        "MY14": null,
+        "MY15": null,
+        "MY16": null,
+        "MY17": null,
+        "MY18": null,
+        "MY19": null,
+        "MY20": null,
+        "MY21": null,
+        "MY21.5": "$140,285",
+        "MY23": null,
+        "MY24": "$140,990",
+        "MY24.5": null
+      },
+      "45th Anniversary": {
+        "MY09": null,
+        "MY10": null,
+        "MY11": null,
+        "MY12": null,
+        "MY13": null,
+        "MY14": null,
+        "MY15": null,
+        "MY16": "$102,770",
+        "MY17": null,
+        "MY18": null,
+        "MY19": null,
+        "MY20": null,
+        "MY21": null,
+        "MY21.5": null,
+        "MY23": null,
+        "MY24": null,
+        "MY24.5": null
+      },
+      "50th Anniversary": {
+        "MY09": null,
+        "MY10": null,
+        "MY11": null,
+        "MY12": null,
+        "MY13": null,
+        "MY14": null,
+        "MY15": null,
+        "MY16": null,
+        "MY17": null,
+        "MY18": null,
+        "MY19": null,
+        "MY20": "$122,040",
+        "MY21": null,
+        "MY21.5": null,
+        "MY23": null,
+        "MY24": null,
+        "MY24.5": null
+      },
+      "Midnight Opal SE": {
+        "MY09": null,
+        "MY10": null,
+        "MY11": null,
+        "MY12": null,
+        "MY13": null,
+        "MY14": "$105,590",
+        "MY15": null,
+        "MY16": null,
+        "MY17": null,
+        "MY18": null,
+        "MY19": null,
+        "MY20": null,
+        "MY21": null,
+        "MY21.5": null,
+        "MY23": null,
+        "MY24": null,
+        "MY24.5": null
+      },
+      "Nismo Special Edition": {
+        "MY09": null,
+        "MY10": null,
+        "MY11": null,
+        "MY12": null,
+        "MY13": null,
+        "MY14": null,
+        "MY15": null,
+        "MY16": null,
+        "MY17": null,
+        "MY18": null,
+        "MY19": null,
+        "MY20": null,
+        "MY21": null,
+        "MY21.5": "$215,690",
+        "MY23": null,
+        "MY24": null,
+        "MY24.5": null
+      },
+      "T-Spec Takumi Edition": {
+        "MY09": null,
+        "MY10": null,
+        "MY11": null,
+        "MY12": null,
+        "MY13": null,
+        "MY14": null,
+        "MY15": null,
+        "MY16": null,
+        "MY17": null,
+        "MY18": null,
+        "MY19": null,
+        "MY20": null,
+        "MY21": null,
+        "MY21.5": null,
+        "MY23": null,
+        "MY24": null,
+        "MY24.5": "$151,090"
+      },
+      "Skyline Edition": {
+        "MY09": null,
+        "MY10": null,
+        "MY11": null,
+        "MY12": null,
+        "MY13": null,
+        "MY14": null,
+        "MY15": null,
+        "MY16": null,
+        "MY17": null,
+        "MY18": null,
+        "MY19": null,
+        "MY20": null,
+        "MY21": null,
+        "MY21.5": null,
+        "MY23": null,
+        "MY24": null,
+        "MY24.5": "$131,090"
+      }
+    },
+    "pricing_by_model_year": {
+      "MY09": {
+        "GT-R (Base)": "$69,850",
+        "Premium Edition": "$71,900"
+      },
+      "MY10": {
+        "Premium Edition": "$83,040"
+      },
+      "MY11": {
+        "Premium Edition": "$84,060"
+      },
+      "MY12": {
+        "Premium Edition": "$89,950",
+        "Black Edition": "$95,100"
+      },
+      "MY13": {
+        "Premium Edition": "$96,820",
+        "Black Edition": "$106,320"
+      },
+      "MY14": {
+        "Premium Edition": "$99,590",
+        "Black Edition": "$109,300",
+        "Track Edition": "$115,710",
+        "Midnight Opal SE": "$105,590"
+      },
+      "MY15": {
+        "Premium Edition": "$101,770",
+        "Black Edition": "$111,510",
+        "GT-R Nismo": "$149,900"
+      },
+      "MY16": {
+        "Premium Edition": "$101,770",
+        "Black Edition": "$111,510",
+        "GT-R Nismo": "$149,900",
+        "45th Anniversary": "$102,770"
+      },
+      "MY17": {
+        "Premium Edition": "$109,990",
+        "Track Edition": "$127,990",
+        "GT-R Nismo": "$176,585"
+      },
+      "MY18": {
+        "Premium Edition": "$110,490",
+        "Pure Edition": "$99,990",
+        "Track Edition": "$128,490",
+        "GT-R Nismo": "$175,490"
+      },
+      "MY19": {
+        "Premium Edition": "$110,540",
+        "Pure Edition": "$99,990",
+        "Track Edition": "$128,540",
+        "GT-R Nismo": "$175,540"
+      },
+      "MY20": {
+        "Premium Edition": "$113,540",
+        "Track Edition": "$145,540",
+        "GT-R Nismo": "$210,740",
+        "50th Anniversary": "$122,040"
+      },
+      "MY21": {
+        "Premium Edition": "$113,540",
+        "GT-R Nismo": "$210,740"
+      },
+      "MY21.5": {
+        "Premium Edition": "$113,540",
+        "GT-R Nismo": "$210,740",
+        "Premium T-Spec": "$140,285",
+        "Nismo Special Edition": "$215,690"
+      },
+      "MY23": {
+        "Premium Edition": "$116,040",
+        "GT-R Nismo": "$215,740"
+      },
+      "MY24": {
+        "Premium Edition": "$120,990",
+        "GT-R Nismo": "$220,990",
+        "Premium T-Spec": "$140,990"
+      },
+      "MY24.5": {
+        "T-Spec Takumi Edition": "$151,090",
+        "Skyline Edition": "$131,090"
+      }
+    }
+  }
+}

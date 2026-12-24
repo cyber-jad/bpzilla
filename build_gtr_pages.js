@@ -5,6 +5,7 @@ const bd = JSON.parse(fs.readFileSync('public/data/colorBreakdown.json', 'utf8')
 const mm = JSON.parse(fs.readFileSync('public/data/models.json', 'utf8')).models;
 const HOST = 'https://gtr-registry.org';
 const CARS = [
+  { key: 'R35', gen: 'R35', short: 'R35 GT-R', name: 'Nissan GT-R (R35)', hunter: '' },
   { key: 'BNR32', gen: 'R32', short: 'R32 GT-R', name: 'Nissan Skyline GT-R (BNR32)', hunter: 'nissan-skyline-gt-r-r32-import-guide' },
   { key: 'BCNR33', gen: 'R33', short: 'R33 GT-R', name: 'Nissan Skyline GT-R (BCNR33)', hunter: 'nissan-skyline-gt-r-r33-import-guide' },
   { key: 'BNR34', gen: 'R34', short: 'R34 GT-R', name: 'Nissan Skyline GT-R (BNR34)', hunter: 'nissan-skyline-gt-r-r34-import-guide' }
@@ -34,7 +35,7 @@ for (const c of CARS) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${esc(title)}</title>
-  <meta name="description" content="${esc(answer.slice(0, 155))}">
+  <meta name="description" content="${esc(answer.slice(0, 155).replace(/\s+\S*$/, '').replace(/[,;(]$/, '') + '…')}">
   <link rel="canonical" href="${HOST}/${slug(c)}">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="stylesheet" href="/css/style.css">
@@ -50,8 +51,8 @@ for (const c of CARS) {
   <table><tr><th>Grade</th><th>Records</th><th>Share</th></tr>${rows(g, 'grade')}</table>
   <h2>Most common ${esc(c.short)} colours</h2>
   <table><tr><th>Colour</th><th>Records</th><th>Share</th></tr>${col.map((x) => `<tr><td>${esc(x.name)} (${esc(x.code)})</td><td>${n(x.count)}</td><td>${x.percent}%</td></tr>`).join('')}</table>
-  <p>Source: Nissan FAST microfiche factory records. These are records of cars as the factory built them, not later history. Look up an individual chassis number on the <a href="/model/${c.key}">${esc(c.name)} page</a>.</p>
-  <p>Thinking of buying one? See <a href="https://jdmhunter.net/${c.hunter}?utm_source=gtr-registry&amp;utm_medium=page&amp;utm_campaign=production-numbers">JDM Hunter's ${esc(c.short)} import guide</a>.</p>
+  <p>Source: Nissan FAST microfiche factory records. These are records of cars as the factory built them, not later history.${c.key === 'R35' ? ' The R35 records stop at March 2016; later cars (T-spec, 50th Anniversary and others) are not in the archive yet.' : ''} Look up an individual chassis number on the <a href="/model/${c.key}">${esc(c.name)} page</a>.</p>
+  <p>Thinking of buying one? See <a href="https://jdmhunter.net/${c.hunter}?utm_source=gtr-registry&amp;utm_medium=page&amp;utm_campaign=production-numbers">${c.hunter ? `JDM Hunter's ${esc(c.short)} import guide` : 'JDM Hunter'}</a>.</p>
   <p>${CARS.filter((o) => o !== c).map((o) => `<a href="/${slug(o)}">${esc(o.short)} production numbers</a>`).join(' · ')}</p>
 </main>
 </body>
@@ -64,6 +65,6 @@ let sm = fs.readFileSync('public/sitemap.xml', 'utf8');
 for (const [, s] of urls) if (!sm.includes(`/${s}<`)) sm = sm.replace('</urlset>', `  <url>\n    <loc>${HOST}/${s}</loc>\n  </url>\n</urlset>`);
 fs.writeFileSync('public/sitemap.xml', sm);
 let ll = fs.readFileSync('public/llms.txt', 'utf8');
-if (!ll.includes('production-numbers')) ll = ll.replace('## Models', `## GT-R production numbers\n${urls.map(([c, s]) => `- [How many ${c.short}s were built?](${HOST}/${s}): grade and colour counts from ${n(bd[c.key].totalCount)} factory records.`).join('\n')}\n\n## Models`);
+if (!ll.includes('r35-gt-r-production-numbers')) ll = ll.replace(/## GT-R production numbers\n(- .*\n)+\n/, '').replace('## Models', `## GT-R production numbers\n${urls.map(([c, s]) => `- [How many ${c.short}s were built?](${HOST}/${s}): grade and colour counts from ${n(bd[c.key].totalCount)} factory records.`).join('\n')}\n\n## Models`);
 fs.writeFileSync('public/llms.txt', ll);
 console.log('wrote', urls.map((u) => u[1]).join(', '));

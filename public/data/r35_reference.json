@@ -1,0 +1,285 @@
+{
+ "_source": "r35_data.json (supplied by Jad, 2026-10-02); unverified against a second source",
+ "_note": "Additive reference data. Does not replace any per-car record or paint name already in the archive.",
+ "production": {
+  "totalUnitsAllYears": 37495,
+  "archiveCarsToMarch2016": 27323,
+  "variantsTracked": 45,
+  "factoryColours": 20,
+  "chassisRangeRecords": 128,
+  "specialModels": 28,
+  "marketRegions": 9
+ },
+ "colourExtremes": {
+  "rarest": {
+   "name": "Ultimate Opal White",
+   "paint_code": "QAG",
+   "hex_code": "#e8e6de",
+   "units_produced": 25,
+   "share_percentage": 0.1
+  },
+  "mostPopular": {
+   "name": "Pearl White",
+   "paint_code": "QAB",
+   "hex_code": "#f0ece0",
+   "units_produced": 8416,
+   "share_percentage": 22.4
+  }
+ },
+ "variantExtremes": {
+  "rarest": {
+   "name": "SpecV (MY09)",
+   "units_produced": 2,
+   "share_percentage": 0.01
+  }
+ },
+ "regionalSubsets": [
+  {
+   "region": "Australia / New Zealand",
+   "period": "MY09–MY12",
+   "units": 544,
+   "share_percentage": 1.5
+  }
+ ],
+ "usMsrp": {
+  "currency": "USD",
+  "basis": "Base MSRP in USD, excludes destination charges",
+  "rows": [
+   {
+    "trim": "GT-R (Base)",
+    "modelYear": "MY09",
+    "usd": 69850
+   },
+   {
+    "trim": "Premium Edition",
+    "modelYear": "MY09",
+    "usd": 71900
+   },
+   {
+    "trim": "Premium Edition",
+    "modelYear": "MY10",
+    "usd": 83040
+   },
+   {
+    "trim": "Premium Edition",
+    "modelYear": "MY11",
+    "usd": 84060
+   },
+   {
+    "trim": "Premium Edition",
+    "modelYear": "MY12",
+    "usd": 89950
+   },
+   {
+    "trim": "Premium Edition",
+    "modelYear": "MY13",
+    "usd": 96820
+   },
+   {
+    "trim": "Premium Edition",
+    "modelYear": "MY14",
+    "usd": 99590
+   },
+   {
+    "trim": "Premium Edition",
+    "modelYear": "MY15",
+    "usd": 101770
+   },
+   {
+    "trim": "Premium Edition",
+    "modelYear": "MY16",
+    "usd": 101770
+   },
+   {
+    "trim": "Premium Edition",
+    "modelYear": "MY17",
+    "usd": 109990
+   },
+   {
+    "trim": "Premium Edition",
+    "modelYear": "MY18",
+    "usd": 110490
+   },
+   {
+    "trim": "Premium Edition",
+    "modelYear": "MY19",
+    "usd": 110540
+   },
+   {
+    "trim": "Premium Edition",
+    "modelYear": "MY20",
+    "usd": 113540
+   },
+   {
+    "trim": "Premium Edition",
+    "modelYear": "MY21",
+    "usd": 113540
+   },
+   {
+    "trim": "Premium Edition",
+    "modelYear": "MY21.5",
+    "usd": 113540
+   },
+   {
+    "trim": "Premium Edition",
+    "modelYear": "MY23",
+    "usd": 116040
+   },
+   {
+    "trim": "Premium Edition",
+    "modelYear": "MY24",
+    "usd": 120990
+   },
+   {
+    "trim": "Pure Edition",
+    "modelYear": "MY18",
+    "usd": 99990
+   },
+   {
+    "trim": "Pure Edition",
+    "modelYear": "MY19",
+    "usd": 99990
+   },
+   {
+    "trim": "Black Edition",
+    "modelYear": "MY12",
+    "usd": 95100
+   },
+   {
+    "trim": "Black Edition",
+    "modelYear": "MY13",
+    "usd": 106320
+   },
+   {
+    "trim": "Black Edition",
+    "modelYear": "MY14",
+    "usd": 109300
+   },
+   {
+    "trim": "Black Edition",
+    "modelYear": "MY15",
+    "usd": 111510
+   },
+   {
+    "trim": "Black Edition",
+    "modelYear": "MY16",
+    "usd": 111510
+   },
+   {
+    "trim": "Track Edition",
+    "modelYear": "MY14",
+    "usd": 115710
+   },
+   {
+    "trim": "Track Edition",
+    "modelYear": "MY17",
+    "usd": 127990
+   },
+   {
+    "trim": "Track Edition",
+    "modelYear": "MY18",
+    "usd": 128490
+   },
+   {
+    "trim": "Track Edition",
+    "modelYear": "MY19",
+    "usd": 128540
+   },
+   {
+    "trim": "Track Edition",
+    "modelYear": "MY20",
+    "usd": 145540
+   },
+   {
+    "trim": "GT-R Nismo",
+    "modelYear": "MY15",
+    "usd": 149900
+   },
+   {
+    "trim": "GT-R Nismo",
+    "modelYear": "MY16",
+    "usd": 149900
+   },
+   {
+    "trim": "GT-R Nismo",
+    "modelYear": "MY17",
+    "usd": 176585
+   },
+   {
+    "trim": "GT-R Nismo",
+    "modelYear": "MY18",
+    "usd": 175490
+   },
+   {
+    "trim": "GT-R Nismo",
+    "modelYear": "MY19",
+    "usd": 175540
+   },
+   {
+    "trim": "GT-R Nismo",
+    "modelYear": "MY20",
+    "usd": 210740
+   },
+   {
+    "trim": "GT-R Nismo",
+    "modelYear": "MY21",
+    "usd": 210740
+   },
+   {
+    "trim": "GT-R Nismo",
+    "modelYear": "MY21.5",
+    "usd": 210740
+   },
+   {
+    "trim": "GT-R Nismo",
+    "modelYear": "MY23",
+    "usd": 215740
+   },
+   {
+    "trim": "GT-R Nismo",
+    "modelYear": "MY24",
+    "usd": 220990
+   },
+   {
+    "trim": "Premium T-Spec",
+    "modelYear": "MY21.5",
+    "usd": 140285
+   },
+   {
+    "trim": "Premium T-Spec",
+    "modelYear": "MY24",
+    "usd": 140990
+   },
+   {
+    "trim": "45th Anniversary",
+    "modelYear": "MY16",
+    "usd": 102770
+   },
+   {
+    "trim": "50th Anniversary",
+    "modelYear": "MY20",
+    "usd": 122040
+   },
+   {
+    "trim": "Midnight Opal SE",
+    "modelYear": "MY14",
+    "usd": 105590
+   },
+   {
+    "trim": "Nismo Special Edition",
+    "modelYear": "MY21.5",
+    "usd": 215690
+   },
+   {
+    "trim": "T-Spec Takumi Edition",
+    "modelYear": "MY24.5",
+    "usd": 151090
+   },
+   {
+    "trim": "Skyline Edition",
+    "modelYear": "MY24.5",
+    "usd": 131090
+   }
+  ]
+ }
+}
